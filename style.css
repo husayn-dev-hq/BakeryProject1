@@ -1,0 +1,359 @@
+/* =========================================================
+   Crumb & Co. Bakery - style.css
+   1. Variables & reset   2. Header/nav   3. Layout
+   4. Home   5. Products   6. Forms   7. Tables   8. Footer
+   9. Responsive
+   ========================================================= */
+
+/* ---------- 1. Variables & reset ---------- */
+:root {
+  --brown: #4a2c2a;
+  --brown-light: #6b4540;
+  --pink: #e8a0b4;
+  --pink-dark: #c9738d;
+  --pink-soft: #fdeef2;
+  --cream: #fff8f3;
+  --white: #ffffff;
+  --text: #3b2a28;
+  --border: #ecd6d6;
+  --error: #c0392b;
+  --success-bg: #e6f4ea;
+  --success-text: #1e6b34;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(74, 44, 42, 0.08);
+  --font-body: "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-head: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  color: var(--brown);
+  line-height: 1.25;
+}
+h1 { font-size: 2rem; margin-bottom: 20px; }
+h2 { font-size: 1.4rem; margin-bottom: 12px; }
+h3 { font-size: 1.1rem; margin-bottom: 6px; }
+p  { margin-bottom: 10px; }
+
+a { color: var(--pink-dark); transition: color 0.2s; }
+a:hover { color: var(--brown); }
+
+:focus-visible { outline: 3px solid var(--pink-dark); outline-offset: 2px; }
+
+/* ---------- 2. Header & navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  background: var(--brown);
+  padding: 12px 24px;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--white);
+  text-decoration: none;
+}
+.logo:hover { color: var(--pink); }
+
+.site-header nav ul { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.site-header nav a {
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  transition: background 0.2s, color 0.2s;
+}
+.site-header nav a:hover,
+.site-header nav a.active {
+  background: var(--pink);
+  color: var(--brown);
+}
+
+/* ---------- 3. Page layout ---------- */
+main { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+
+main > section {
+  padding: 56px 0;
+  scroll-margin-top: 70px;          /* keeps headings clear of sticky header */
+  border-bottom: 1px solid var(--border);
+}
+main > section:last-child { border-bottom: 0; }
+
+/* Shared card look */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: var(--brown);
+  color: var(--white);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 12px 26px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--pink-dark); color: var(--white); transform: translateY(-2px); }
+
+/* ---------- 4. Home ---------- */
+.hero {
+  text-align: center;
+  background: var(--pink);
+  border-radius: var(--radius);
+  padding: 60px 24px;
+  margin-bottom: 32px;
+}
+.hero h1 { font-size: 2.6rem; margin-bottom: 12px; }
+.hero p  { max-width: 520px; margin: 0 auto 18px; font-size: 1.1rem; }
+
+/* Image slider (JS toggles .active on an img and on a dot) */
+.slider {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto 40px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--pink-soft);
+  box-shadow: var(--shadow);
+}
+.slides img { display: none; width: 100%; }
+.slides img.active { display: block; }
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(74, 44, 42, 0.7);
+  color: var(--white);
+  border: 0;
+  padding: 12px 16px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.slider-btn:hover { background: var(--pink-dark); }
+.slider-btn.prev { left: 0; border-radius: 0 var(--radius) var(--radius) 0; }
+.slider-btn.next { right: 0; border-radius: var(--radius) 0 0 var(--radius); }
+
+.dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.dots button,
+.dots span {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+.dots .active { background: var(--brown); }
+
+/* Feature cards */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.features h2 { grid-column: 1 / -1; text-align: center; }
+
+/* ---------- 5. Products ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+
+.filter {
+  background: var(--white);
+  color: var(--brown);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.filter:hover { background: var(--pink-soft); }
+.filter.active { background: var(--brown); color: var(--white); border-color: var(--brown); }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.gallery .card { padding: 0; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.gallery .card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(74, 44, 42, 0.15); }
+.gallery img { width: 100%; background: var(--pink-soft); }
+.gallery h3 { padding: 14px 16px 0; }
+.gallery p  { padding: 0 16px 16px; font-size: 0.95rem; margin: 0; }
+
+/* ---------- 6. Forms ---------- */
+#order {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+#order h1 { grid-column: 1 / -1; margin-bottom: 0; }
+
+.form {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+#contact-form { max-width: 560px; margin-bottom: 32px; }
+
+fieldset { border: 0; margin-bottom: 20px; }
+legend {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--brown);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--pink);
+  width: 100%;
+}
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid #cdb5b0;
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:hover, select:hover, textarea:hover { border-color: var(--pink-dark); }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--pink-dark);
+  box-shadow: 0 0 0 3px rgba(232, 160, 180, 0.4);
+}
+textarea { resize: vertical; }
+
+/* Validation states (JS fills .error text and adds .invalid) */
+.error { display: block; min-height: 1.1em; margin-top: 4px; font-size: 0.85rem; color: var(--error); }
+.invalid { border-color: var(--error); }
+
+.success {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-radius: 6px;
+}
+
+/* Live order summary */
+.summary {
+  position: sticky;
+  top: 80px;
+  background: var(--pink-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.summary ul { margin-bottom: 14px; }
+.summary li { padding: 6px 0; border-bottom: 1px dashed var(--border); }
+.total { font-size: 1.3rem; margin: 0; }
+.total strong { color: var(--brown); }
+
+/* About / contact text blocks */
+#about article, #contact article { margin-bottom: 28px; max-width: 700px; }
+address { font-style: normal; line-height: 1.9; }
+
+/* ---------- 7. Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+caption { text-align: left; padding: 0 0 8px; font-size: 0.9rem; color: var(--brown-light); }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--brown); color: var(--white); font-weight: 600; }
+tbody tr { transition: background 0.2s; }
+tbody tr:nth-child(even) { background: #fffafa; }
+tbody tr:hover { background: var(--pink-soft); }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- 8. Footer ---------- */
+.site-footer {
+  background: var(--brown);
+  color: var(--white);
+  text-align: center;
+  padding: 20px;
+}
+.site-footer p { margin: 0; font-size: 0.9rem; }
+
+/* ---------- 9. Responsive (phones) ---------- */
+@media (max-width: 760px) {
+  #order { grid-template-columns: 1fr; }
+  .summary { position: static; }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.6rem; }
+  .hero { padding: 40px 16px; }
+  .hero h1 { font-size: 1.9rem; }
+  main > section { padding: 36px 0; }
+
+  .site-header { padding: 10px 14px; justify-content: center; }
+  .site-header nav ul { justify-content: center; }
+  .site-header nav a { padding: 6px 10px; font-size: 0.95rem; }
+
+  .form { padding: 16px; }
+  th, td { padding: 10px; font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

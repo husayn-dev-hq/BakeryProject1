@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crumb &amp; Co. Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER & NAVIGATION ============ -->
+  <header class="site-header">
+    <a class="logo" href="#home">Crumb &amp; Co.</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#order">Order a Cake</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ PAGE 1: HOME ============ -->
+    <section id="home">
+      <article class="hero">
+        <h1>Warm bread. Better cakes.</h1>
+        <p>Small-batch baking, finished before sunrise. Order a custom cake in under two minutes.</p>
+        <a class="btn" href="#order">Build your cake</a>
+      </article>
+
+      <section id="slider" class="slider" aria-label="Bakery highlights">
+        <div class="slides">
+          <img data-art="cake" alt="Celebration cake with candles">
+          <img data-art="croissant" alt="Buttery golden croissant">
+          <img data-art="cupcake" alt="Frosted cupcake">
+          <img data-art="bread" alt="Fresh sourdough loaf">
+        </div>
+        <button class="slider-btn prev" type="button" aria-label="Previous slide">&#10094;</button>
+        <button class="slider-btn next" type="button" aria-label="Next slide">&#10095;</button>
+        <div class="dots"></div>
+      </section>
+
+      <section class="features">
+        <h2>Why people queue at our door</h2>
+        <article class="card">
+          <h3>Baked at 4 a.m.</h3>
+          <p>Every loaf and pastry is made the same morning you buy it.</p>
+        </article>
+        <article class="card">
+          <h3>Cakes made your way</h3>
+          <p>Pick the size, flavour and layers. The price updates as you choose.</p>
+        </article>
+        <article class="card">
+          <h3>Real ingredients</h3>
+          <p>Real butter, local eggs and no preservatives.</p>
+        </article>
+      </section>
+    </section>
+
+    <!-- ============ PAGE 2: PRODUCTS ============ -->
+    <section id="products">
+      <h1>Our bakes</h1>
+
+      <div class="filters" role="group" aria-label="Filter products">
+        <button type="button" class="filter active" data-filter="all">All</button>
+        <button type="button" class="filter" data-filter="bread">Bread</button>
+        <button type="button" class="filter" data-filter="pastry">Pastries</button>
+        <button type="button" class="filter" data-filter="sweet">Cakes &amp; treats</button>
+      </div>
+
+      <section class="gallery">
+        <article class="card" data-cat="bread">
+          <img data-art="bread" alt="Sourdough loaf">
+          <h3>Sourdough loaf</h3>
+          <p>Slow-fermented, crisp crust.</p>
+        </article>
+        <article class="card" data-cat="pastry">
+          <img data-art="croissant" alt="Butter croissant">
+          <h3>Butter croissant</h3>
+          <p>Laminated by hand, 27 layers.</p>
+        </article>
+        <article class="card" data-cat="sweet">
+          <img data-art="cupcake" alt="Vanilla cupcake">
+          <h3>Cupcake</h3>
+          <p>Vanilla sponge, buttercream swirl.</p>
+        </article>
+        <article class="card" data-cat="sweet">
+          <img data-art="cookies" alt="Chocolate chip cookies">
+          <h3>Chocolate chip cookies</h3>
+          <p>Box of six, soft in the middle.</p>
+        </article>
+        <article class="card" data-cat="sweet">
+          <img data-art="cake" alt="Custom celebration cake">
+          <h3>Custom cake</h3>
+          <p>Built to your size and flavour.</p>
+        </article>
+        <article class="card" data-cat="pastry">
+          <img data-art="doughnut" alt="Glazed doughnut">
+          <h3>Glazed doughnut</h3>
+          <p>Fried to order, rolled in glaze.</p>
+        </article>
+      </section>
+
+      <section class="price-list">
+        <h2>Price list</h2>
+        <table>
+          <caption>Prices in Kenyan shillings (KSh)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Category</th>
+              <th scope="col">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Sourdough loaf</td><td>Bread</td><td>KSh 450</td></tr>
+            <tr><td>Butter croissant</td><td>Pastry</td><td>KSh 200</td></tr>
+            <tr><td>Glazed doughnut</td><td>Pastry</td><td>KSh 180</td></tr>
+            <tr><td>Cupcake</td><td>Cakes &amp; treats</td><td>KSh 250</td></tr>
+            <tr><td>Chocolate chip cookies (6)</td><td>Cakes &amp; treats</td><td>KSh 400</td></tr>
+            <tr><td>Custom cake</td><td>Cakes &amp; treats</td><td>From KSh 1,800</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- ============ PAGE 3: ORDER A CAKE (form page) ============ -->
+    <section id="order">
+      <h1>Build your cake</h1>
+
+      <form id="order-form" class="form" novalidate>
+        <fieldset>
+          <legend>1. Choose your cake</legend>
+
+          <div class="field">
+            <label for="size">Size</label>
+            <select id="size" required>
+              <option value="">Select a size</option>
+              <option value="1800">6 inch (serves 8)</option>
+              <option value="2800">8 inch (serves 14)</option>
+              <option value="4000">10 inch (serves 24)</option>
+            </select>
+            <span class="error"></span>
+          </div>
+
+          <div class="field">
+            <label for="flavour">Flavour</label>
+            <select id="flavour" required>
+              <option value="">Select a flavour</option>
+              <option value="0">Vanilla bean</option>
+              <option value="300">Dark chocolate (+KSh 300)</option>
+              <option value="500">Red velvet (+KSh 500)</option>
+              <option value="300">Lemon curd (+KSh 300)</option>
+            </select>
+            <span class="error"></span>
+          </div>
+
+          <div class="field">
+            <label for="layers">Layers</label>
+            <select id="layers" required>
+              <option value="1">1 layer</option>
+              <option value="2">2 layers (+KSh 800)</option>
+              <option value="3">3 layers (+KSh 1,600)</option>
+              <option value="4">4 layers (+KSh 2,400)</option>
+            </select>
+            <span class="error"></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Your details</legend>
+
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" type="text" required>
+            <span class="error"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" required>
+            <span class="error"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" required>
+            <span class="error"></span>
+          </div>
+
+          <div class="field">
+            <label for="date">Pickup date</label>
+            <input id="date" type="date" required>
+            <span class="error"></span>
+          </div>
+
+          <div class="field">
+            <label for="message">Message on the cake (optional)</label>
+            <input id="message" type="text" maxlength="30">
+          </div>
+        </fieldset>
+
+        <button class="btn" type="submit">Place order</button>
+        <p class="success" role="status" hidden></p>
+      </form>
+
+      <aside class="summary" aria-live="polite">
+        <h2>Your cake</h2>
+        <ul id="summary-list">
+          <li>Choose a size and flavour to see your price.</li>
+        </ul>
+        <p class="total">Total: <strong id="total">KSh 0</strong></p>
+      </aside>
+    </section>
+
+    <!-- ============ PAGE 4: ABOUT ============ -->
+    <section id="about">
+      <h1>About Crumb &amp; Co.</h1>
+
+      <article>
+        <h2>Our story</h2>
+        <p>Crumb &amp; Co. began in a home kitchen with one oven and a sourdough starter named Wanjiru. Today we bake for the whole neighbourhood, but the recipes are the same.</p>
+        <p>We bake in small batches, use real butter and sell out most afternoons.</p>
+      </article>
+
+      <article>
+        <h2>Opening hours</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Hours</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Monday to Friday</td><td>6:30 am &ndash; 6:00 pm</td></tr>
+            <tr><td>Saturday</td><td>7:00 am &ndash; 4:00 pm</td></tr>
+            <tr><td>Sunday</td><td>8:00 am &ndash; 1:00 pm</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- ============ PAGE 5: CONTACT ============ -->
+    <section id="contact">
+      <h1>Contact us</h1>
+
+      <form id="contact-form" class="form" novalidate>
+        <div class="field">
+          <label for="c-name">Name</label>
+          <input id="c-name" type="text" required>
+          <span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input id="c-email" type="email" required>
+          <span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" rows="5" required minlength="10"></textarea>
+          <span class="error"></span>
+        </div>
+
+        <button class="btn" type="submit">Send message</button>
+        <p class="success" role="status" hidden></p>
+      </form>
+
+      <article>
+        <h2>Find us</h2>
+        <address>
+          14 Baker Lane, Nairobi<br>
+          hello@crumbandco.example<br>
+          +254 700 000 000
+        </address>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>&copy; <span class="year">2026</span> Crumb &amp; Co. Bakery &middot; Baked fresh daily &middot; Nairobi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
